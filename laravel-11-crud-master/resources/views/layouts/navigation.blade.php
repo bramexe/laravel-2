@@ -15,6 +15,15 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+                    <x-nav-link :href="route('products.index')" :active="request()->routeIs('products.index')">
+                        {{ __('Products') }}
+                    </x-nav-link>
+                    @if (Auth::user()->hasRole('beheerder'))
+                        <x-nav-link :href="route('beheer.access.index', 'permissions')" :active="request()->is('beheer/permissions*')">Permissions</x-nav-link>
+                        <x-nav-link :href="route('beheer.access.index', 'roles')" :active="request()->is('beheer/roles*')">Roles</x-nav-link>
+                        <x-nav-link :href="route('beheer.role-permissions')" :active="request()->routeIs('beheer.role-permissions')">Role / Permissions</x-nav-link>
+                        <x-nav-link :href="route('beheer.user-roles')" :active="request()->routeIs('beheer.user-roles')">User / Roles</x-nav-link>
+                    @endif
                 </div>
             </div>
 
@@ -70,6 +79,12 @@
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
+            @if (Auth::user()->hasRole('beheerder'))
+                <x-responsive-nav-link :href="route('beheer.access.index', 'permissions')">Permissions</x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('beheer.access.index', 'roles')">Roles</x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('beheer.role-permissions')">Rol-permissies</x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('beheer.user-roles')">Gebruiker-rollen</x-responsive-nav-link>
+            @endif
         </div>
 
         <!-- Responsive Settings Options -->
